@@ -245,10 +245,16 @@ class Generator:
         legit_per_step = self.legit_plan(self.rows - n_fraud)
         fraud_steps = np.sort(rng.integers(self.start, self.end + 1, size=n_fraud))  # fraud ignores the clock
         fi, fraud_rows = 0, 0
+        n_steps = self.end - self.start + 1
         for step in range(self.start, self.end + 1):
             self.legit_step(step, int(legit_per_step[step - self.start]))
-            while fi < len(fraud_steps) and fraud_steps[fi] == step and fraud_rows < n_fraud:
+            # Fraud budget grows evenly with time, so fraud is spread over the whole period.
+            # (Most events write 2 rows; without this cap the budget ran out half-way through the month.)
+            allowed = min(n_fraud, round(n_fraud * (step - self.start + 1) / n_steps))
+            while fi < len(fraud_steps) and fraud_steps[fi] <= step and fraud_rows < allowed:
                 fraud_rows += self.fraud_event(step, n_fraud - fraud_rows)
+                fi += 1
+            while fi < len(fraud_steps) and fraud_steps[fi] <= step:   # skip events beyond the budget
                 fi += 1
             if step == self.end:
                 while fraud_rows < n_fraud:              # top up if events ended early

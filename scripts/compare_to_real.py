@@ -28,6 +28,7 @@ def summarize(df: pd.DataFrame) -> dict:
         "fraud spread over hours (min/max per hour)": "{} / {}".format(
             *(lambda c: (c.min(), c.max()))(fraud.groupby(hour[fraud.index]).size().reindex(range(24), fill_value=0))),
         "legit night share (hours 0-6) %": 100 * (hour[legit.index] <= 6).mean(),
+        "days with fraud / days in data": "{} / {}".format(((fraud.step - 1) // 24).nunique(), ((df.step - 1) // 24).nunique()),
         "distinct senders": df.nameOrig.nunique(),
         "avg transactions per sender": len(df) / df.nameOrig.nunique(),
         "sender balance adds up %": 100 * (
@@ -81,6 +82,10 @@ def main() -> None:
         check(f"No ID shared with {other.split('/')[-1]}", shared == 0, f"{shared} shared")
     check("Fraud only in TRANSFER / CASH_OUT", set(syn.type[syn.isFraud == 1]) <= {"TRANSFER", "CASH_OUT"})
     check("Flagged rows are always fraud", bool((syn.isFraud[syn.isFlaggedFraud == 1] == 1).all()))
+    day = (syn.step - 1) // 24
+    fraud_days, all_days = day[syn.isFraud == 1].nunique(), day.nunique()
+    check("Fraud occurs on every day (not bunched in part of the month)", fraud_days == all_days,
+          f"fraud on {fraud_days} of {all_days} days")
     check("Fraud rate within 10% of real", abs(syn.isFraud.mean() / real.isFraud.mean() - 1) < 0.10,
           f"{100*syn.isFraud.mean():.3f}% vs {100*real.isFraud.mean():.3f}%")
 
