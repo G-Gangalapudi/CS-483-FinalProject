@@ -69,8 +69,8 @@ DATASETS = [
     # file name,                     format, source,      month, rows,      frauds, flagged, min step, max step
     ("paysim_first_half.csv",         "csv",  "real",      1,     3_181_310, 2_699,  1,       1,        239),
     ("paysim_second_half.json",       "json", "real",      1,     3_181_310, 5_514,  15,      239,      743),
-    ("paysim_synthetic.csv",          "csv",  "synthetic", 1,     3_181_310, 4_106,  9,       1,        743),
-    ("paysim_synthetic_month2.json",  "json", "synthetic", 2,     3_181_310, 4_106,  7,       744,      1_486),
+    ("paysim_synthetic.csv",          "csv",  "synthetic", 1,     3_181_310, 4_106,  8,       1,        743),
+    ("paysim_synthetic_month2.json",  "json", "synthetic", 2,     3_181_310, 4_106,  9,       744,      1_486),
 ]
 
 checks = []  # (part, check, expected, actual, passed, seconds)

@@ -73,8 +73,8 @@ Every record is one mobile-money transaction: who sent money, who received it, h
 |---|---|---|
 | 1 | `d15656c7333091dded0dd5f2062fe89203953463a489ac04881cf705fbf5c9a6` | `split_paysim.py --json-format array` |
 | 2 | `86332ba3753356879a461d2fc47e9f7375f5266ee72451526730b5b62451feff` | same command |
-| 3 | `5b85b9047107dbfcbb329ef1a3512f761310ebfe9eeb544b1a757dc5cb98d4eb` | `generate_synthetic.py --seed 2026` |
-| 4 | `a2bcdb6fb50cb30e4d93f6ee08b820f6d0609215ff1d7d7b0fb2ba7338a0cdf5` | `generate_synthetic.py --start-step 744 --steps 743 --seed 2027 --format json-array --exclude-ids-from paysim_synthetic.csv` |
+| 3 | `a83823906b288478199a840a9074b62c241b57f1298b09f7379a42564a17b109` | `generate_synthetic.py --seed 2026` |
+| 4 | `e0ee1a28670cffc51241c600910cc016b70095c515e16a9132417252c1335b32` | `generate_synthetic.py --start-step 744 --steps 743 --seed 2027 --format json-array --exclude-ids-from paysim_synthetic.csv` |
 
 ### Attributes (identical in all four files)
 
@@ -196,7 +196,8 @@ We integrate **four files from two sources** (real PaySim and our synthetic gene
 
 **[Present] Our own validation of derived and synthetic data:**
 - **Split halves (21/21 checks passed).** Row counts, every value in order, fraud, type and flag counts, sums and min/max all match. Most decisively, the original file was rebuilt **byte for byte** from the two halves, with an identical SHA-256.
-- **Synthetic data (12/12 and 13/13 checks passed).** Same columns and types as the real file, no missing values, duplicates, negative balances or IDs shared with the real data or between the months. The fraud rate is 0.129%, and transaction-type shares and amount percentiles match the real data closely. For example, the median CASH_OUT amount is 146,947 in the real data and 146,626 in the synthetic.
+- **Synthetic data (13/13 and 14/14 checks passed).** Same columns and types as the real file, no missing values, duplicates, negative balances or IDs shared with the real data or between the months. The fraud rate is 0.129%, and transaction-type shares and amount percentiles match the real data closely. For example, the median CASH_OUT amount is 146,947 in the real data and 146,582 in the synthetic.
+- **A defect we found and fixed.** Version 1 of our generator placed all fraud in the first half of each month (fraud on only 16 of 31 days). We fixed the generator, regenerated both synthetic files (new checksums in Section 3) and added a "fraud occurs on every day" check, which the regenerated files pass: 31/31 and 32/32 days.
 - **Known bias in our synthetic data.** It is "plausible", not real. It deliberately differs from PaySim: balances always add up, customers transact about 3.3 times a month, and 9% of frauds take only part of the balance. Results on it must be reported separately and labelled synthetic.
 
 **[Planned] Validation, cleaning and preprocessing.**

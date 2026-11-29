@@ -14,8 +14,8 @@ The same data is also loaded into the shared table `workspace.cs483_fraud.transa
 |---|---|---|---|---|
 | `paysim_first_half.csv` | CSV | 3,181,310 | 249.5 MB | `d15656c7333091dded0dd5f2062fe89203953463a489ac04881cf705fbf5c9a6` |
 | `paysim_second_half.json` | JSON array | 3,181,310 | 784.3 MB | `86332ba3753356879a461d2fc47e9f7375f5266ee72451526730b5b62451feff` |
-| `paysim_synthetic.csv` | CSV | 3,181,310 | 274.8 MB | `5b85b9047107dbfcbb329ef1a3512f761310ebfe9eeb544b1a757dc5cb98d4eb` |
-| `paysim_synthetic_month2.json` | JSON array | 3,181,310 | 811.5 MB | `a2bcdb6fb50cb30e4d93f6ee08b820f6d0609215ff1d7d7b0fb2ba7338a0cdf5` |
+| `paysim_synthetic.csv` | CSV | 3,181,310 | 274.8 MB | `a83823906b288478199a840a9074b62c241b57f1298b09f7379a42564a17b109` |
+| `paysim_synthetic_month2.json` | JSON array | 3,181,310 | 811.5 MB | `e0ee1a28670cffc51241c600910cc016b70095c515e16a9132417252c1335b32` |
 
 ## How to recreate the files yourself
 

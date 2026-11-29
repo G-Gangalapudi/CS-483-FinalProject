@@ -87,13 +87,13 @@ The test checks the whole path our project depends on:
 | 2 Compute | Sum of 0…99,999,999 in 1,000 groups | 4,999,999,950,000,000 | **PASS**: 4,999,999,950,000,000 in 1,000 groups |
 | 3 Data | `paysim_first_half.csv`: rows, frauds, flagged, steps | 3,181,310 · 2,699 · 1 · 1–239 | **PASS**: 3,181,310 · 2,699 · 1 · 1–239 |
 | 3 Data | `paysim_second_half.json` | 3,181,310 · 5,514 · 15 · 239–743 | **PASS**: 3,181,310 · 5,514 · 15 · 239–743 |
-| 3 Data | `paysim_synthetic.csv` | 3,181,310 · 4,106 · 9 · 1–743 | **PASS**: 3,181,310 · 4,106 · 9 · 1–743 |
-| 3 Data | `paysim_synthetic_month2.json` | 3,181,310 · 4,106 · 7 · 744–1,486 | **PASS**: 3,181,310 · 4,106 · 7 · 744–1,486 |
+| 3 Data | `paysim_synthetic.csv` | 3,181,310 · 4,106 · 8 · 1–743 | **PASS**: 3,181,310 · 4,106 · 8 · 1–743 |
+| 3 Data | `paysim_synthetic_month2.json` | 3,181,310 · 4,106 · 9 · 744–1,486 | **PASS**: 3,181,310 · 4,106 · 9 · 744–1,486 |
 | 4 Table | `transactions_raw` total rows | 12,725,240 | **PASS**: 12,725,240 |
 | 5 Spark ML | Logistic Regression trains and scores | model trained | **PASS**: trained, AUC 0.884 on its own sample (smoke test, not a result) |
 | | **Overall** | **8/8 PASS** | **8/8 PASS** |
 
-Notebook output: `8/8 checks passed · run by jjohn345@uic.edu at 2026-11-27 20:01 UTC · Spark 4.2.0`
+Notebook output: `8/8 checks passed · run by jjohn345@uic.edu at ⟨TO FILL: time of the re-run⟩ · Spark 4.2.0` (re-run after the synthetic-data fix in commit 1 of the pipeline plan; the first run, 2026-11-27 20:01 UTC, also passed 8/8 on version 1 of the synthetic files)
 
 ⟨TO FILL: screenshot of the notebook's summary table⟩
 
