@@ -1,6 +1,6 @@
 # CS 483 Big Data Mining: Financial Transaction Fraud Detection
 
-**Team:** Ritesh Goud Annela, Pruthvi Biradar (Edwakol), Joel Noble Maliekal (JOElJOHN5), Gnana Sai Teja Reddy Gangalapudi (G-Gangalapudi) (Fall 2026)
+**Team:** Ritesh Goud Annela (Ritesh150987), Pruthvi Biradar (Edwakol), Joel Noble Maliekal (JOElJOHN5), Gnana Sai Teja Reddy Gangalapudi (G-Gangalapudi) (Teja-Gangalapudi) (Fall 2026)
 
 Distributed fraud detection on 12.7 million mobile-money transactions with Apache Spark on Databricks.
 
