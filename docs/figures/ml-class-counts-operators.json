@@ -1,0 +1,38 @@
+{
+  "query_id": "d39d1080-f607-4565-ab97-4b52c5308d91",
+  "nodes": {
+    "1817": "Adaptive Plan",
+    "1818": "Result Query Stage",
+    "1820": "Columnar To Row",
+    "1821": "Grouping Aggregate",
+    "1822": "Shuffle",
+    "1827": "Grouping Aggregate",
+    "1828": "Scan workspace.cs483_fraud.tmp_scalability_sample"
+  },
+  "edges": [
+    {
+      "fromId": "1817",
+      "toId": "1818"
+    },
+    {
+      "fromId": "1818",
+      "toId": "1820"
+    },
+    {
+      "fromId": "1820",
+      "toId": "1821"
+    },
+    {
+      "fromId": "1821",
+      "toId": "1822"
+    },
+    {
+      "fromId": "1822",
+      "toId": "1827"
+    },
+    {
+      "fromId": "1827",
+      "toId": "1828"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "query_id": "fa974307-547d-4df3-8589-115ea242b7da",
+  "nodes": {
+    "2": "Adaptive Plan",
+    "3": "Result Query Stage",
+    "5": "Columnar To Row",
+    "6": "Sort",
+    "7": "Project",
+    "8": "Inner Join",
+    "9": "Project",
+    "11": "Inner Join",
+    "13": "Grouping Aggregate",
+    "16": "Shuffle",
+    "31": "Grouping Aggregate",
+    "34": "Grouping Aggregate",
+    "37": "Shuffle",
+    "49": "Grouping Aggregate",
+    "51": "Scan workspace.cs483_fraud.transactions_clean",
+    "14": "Shuffle",
+    "26": "Grouping Aggregate",
+    "29": "Shuffle",
+    "44": "Grouping Aggregate",
+    "46": "Grouping Aggregate",
+    "48": "Shuffle",
+    "55": "Grouping Aggregate",
+    "56": "Scan workspace.cs483_fraud.transactions_clean",
+    "10": "Shuffle",
+    "21": "Grouping Aggregate",
+    "24": "Shuffle",
+    "39": "Grouping Aggregate",
+    "42": "Scan workspace.cs483_fraud.transactions_clean"
+  },
+  "edges": [
+    {
+      "fromId": "2",
+      "toId": "3"
+    },
+    {
+      "fromId": "3",
+      "toId": "5"
+    },
+    {
+      "fromId": "5",
+      "toId": "6"
+    },
+    {
+      "fromId": "6",
+      "toId": "7"
+    },
+    {
+      "fromId": "7",
+      "toId": "8"
+    },
+    {
+      "fromId": "8",
+      "toId": "9"
+    },
+    {
+      "fromId": "9",
+      "toId": "11"
+    },
+    {
+      "fromId": "11",
+      "toId": "13"
+    },
+    {
+      "fromId": "13",
+      "toId": "16"
+    },
+    {
+      "fromId": "16",
+      "toId": "31"
+    },
+    {
+      "fromId": "31",
+      "toId": "34"
+    },
+    {
+      "fromId": "34",
+      "toId": "37"
+    },
+    {
+      "fromId": "37",
+      "toId": "49"
+    },
+    {
+      "fromId": "49",
+      "toId": "51"
+    },
+    {
+      "fromId": "11",
+      "toId": "14"
+    },
+    {
+      "fromId": "14",
+      "toId": "26"
+    },
+    {
+      "fromId": "26",
+      "toId": "29"
+    },
+    {
+      "fromId": "29",
+      "toId": "44"
+    },
+    {
+      "fromId": "44",
+      "toId": "46"
+    },
+    {
+      "fromId": "46",
+      "toId": "48"
+    },
+    {
+      "fromId": "48",
+      "toId": "55"
+    },
+    {
+      "fromId": "55",
+      "toId": "56"
+    },
+    {
+      "fromId": "8",
+      "toId": "10"
+    },
+    {
+      "fromId": "10",
+      "toId": "21"
+    },
+    {
+      "fromId": "21",
+      "toId": "24"
+    },
+    {
+      "fromId": "24",
+      "toId": "39"
+    },
+    {
+      "fromId": "39",
+      "toId": "42"
+    }
+  ]
+}

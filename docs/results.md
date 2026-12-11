@@ -8,7 +8,49 @@
 | synthetic | 1 | 3,181,310 | 4,106 | 0.129% |
 | synthetic | 2 | 3,181,310 | 4,106 | 0.129% |
 
-The ingest notebook recorded 42 quality-check entries, found zero exact duplicate rows, and retained all 12,725,240 transactions.
+### Ingest and quality checks
+
+[`10_ingest_clean.py`](../notebooks/10_ingest_clean.py) checked for missing values, duplicates, invalid labels, and negative amounts. It flagged unusual balance patterns for analysis. The Databricks output shows **zero exact duplicate rows** and **12,725,240 transactions retained**. The completed Databricks notebook reported **42/42 checks OK**.
+
+![Databricks ingest output showing zero exact duplicates, 12,725,240 rows kept, and 42 entries in the quality-check table](figures/ingest-quality-checks.png)
+
+```sql
+SELECT COUNT_IF(ok) AS checks_passed, COUNT(*) AS checks_recorded
+FROM workspace.cs483_fraud.data_quality_checks;
+```
+
+### Fraud by transaction type and amount
+
+[`11_eda.py`](../notebooks/11_eda.py) grouped the cleaned transactions by data source and transaction type, then calculated the proportion labeled as fraud. In the original PaySim data, labeled fraud appeared only in `TRANSFER` and `CASH_OUT`. The notebook also grouped transactions by amount to compare fraud rates across transaction sizes.
+
+![Fraud rate by transaction type and data source](figures/eda-fraud-by-type.svg)
+
+Transfers had a higher fraud rate than cash-outs in both sources. The original PaySim data recorded 4,097 fraudulent transfers and 4,116 fraudulent cash-outs. The chart omits separate zero-height bars for payment, cash-in, and debit, which had zero labeled fraud in both sources.
+
+![Labeled fraud counts by source and month](figures/eda-fraud-count-by-source.svg)
+
+PaySim has about twice the labeled fraud count of either synthetic month because it has twice as many rows. All three groups have a fraud rate of about 0.129%. The queries below retrieve exact transaction-type and amount-bucket aggregates.
+
+```sql
+SELECT source, type, transactions, frauds, ROUND(100 * fraud_rate, 4) AS fraud_rate_pct
+FROM workspace.cs483_fraud.eda_fraud_by_type
+ORDER BY source, type;
+```
+
+```sql
+SELECT source, amount_bucket, transactions, frauds,
+       ROUND(100 * fraud_rate, 4) AS fraud_rate_pct
+FROM workspace.cs483_fraud.eda_fraud_by_amount
+ORDER BY source, bucket_order;
+```
+
+### Spark execution
+
+The following DAG was rendered from the executed Databricks query profile for the source-and-month overview in `11_eda.py`. The query completed in **5.867 seconds** wall-clock. The profile shows scans, shuffles, grouping aggregates, joins, and a final sort.
+
+![Spark operator DAG from the completed EDA overview query](figures/eda-execution-dag.svg)
+
+The [exported operator names and edges](figures/eda-execution-operators.json) identify the executed query and support the diagram.
 
 ## 2. Model performance on test (from `metrics`, threshold_strategy = `max_f1`)
 
@@ -33,6 +75,10 @@ FROM workspace.cs483_fraud.metrics WHERE threshold_strategy IN ('max_f1','-') OR
 | C_month1_to_month2 | logistic_regression | full | 0.8085 | 0.808 | 0.894 | 27.4 |
 | C_month1_to_month2 | all_legit_baseline | - | 0.0013 | 0.000 | 0.000 | 0.0 |
 
+![Test PR-AUC by experiment and feature set](figures/ml-test-pr-auc.svg)
+
+Random Forest had higher test PR-AUC than Logistic Regression in every matched feature-set comparison. The all-legitimate baselines are shown in the table above.
+
 ## 3. Test performance at thresholds targeting FPR ≤ 0.1% on validation
 
 The target was 100 false alarms per 100,000 legitimate transactions on validation. The table reports the observed test results at those same thresholds.
@@ -50,6 +96,8 @@ The target was 100 false alarms per 100,000 legitimate transactions on validatio
 | C_month1_to_month2 | logistic_regression | full | 0.928 | 0.531 | 106.0 | 3,369 |
 
 Among runs that met the target on test, full-feature Logistic Regression in Experiment A had the highest recall at **82.7%**, with **96.8 false alarms per 100,000**. Full-feature Random Forest caught **94.7%** in Experiment B, but its test false-alarm rate rose to **1,087.6 per 100,000** when it transferred to the team-generated data at the validation-selected threshold.
+
+![Observed test false alarms at the validation-selected thresholds](figures/ml-test-false-alarms.svg)
 
 ## 4. Do balance columns matter? (`no_balance` vs `full`, experiment A)
 
@@ -71,6 +119,16 @@ Both models ranked fraud better on the synthetic month-to-month test than on the
 | 100% | 4,454,410 | 27.18 | 0.6632 | 67.76 | 0.9969 |
 
 From the smallest to largest samples, Logistic Regression fit time rose from **16.90 to 27.18 seconds** and Random Forest fit time rose from **10.48 to 67.76 seconds**. Random Forest validation PR-AUC stayed close to **0.996**.
+
+![Fit time by training fraction and model](figures/ml-scalability-fit-time.svg)
+
+### Spark execution during model preparation
+
+The executed query profile below records the distributed class-count aggregation in `31_scalability.py` for the full **4,454,410-row** training sample. The pipeline uses these counts to compute class weights before fitting the models. Spark scans the materialized sample, groups rows by fraud label, and shuffles partial counts for the final aggregation. The statement took **483 ms** wall-clock. The fit times in the table above come from the notebook's separate model-fit timer.
+
+![Spark execution DAG for the full-size training sample class counts](figures/ml-class-counts-dag.svg)
+
+The [exported operator names and edges](figures/ml-class-counts-operators.json) record the exact query ID and dependencies.
 
 ## 7. Streaming month 2 (from `stream_rounds`)
 
